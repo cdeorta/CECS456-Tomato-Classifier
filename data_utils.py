@@ -1,3 +1,5 @@
+import hashlib
+from sklearn.model_selection import train_test_split
 from pathlib import Path
 
 
@@ -52,3 +54,62 @@ def collect_records(root: Path, leaf_map: dict):
             })
 
     return records
+
+def split_records(records, seed=42):
+    split_records_list = []
+
+    for label in range(len(CLASSES)):
+        class_records = [
+            record for record in records
+            if record["label"] == label
+        ]
+
+        groups = sorted({
+            record["group"] for record in class_records
+        })
+
+        train_groups, remaining_groups = train_test_split(
+            groups,
+            test_size=0.30,
+            random_state=seed,
+        )
+
+        val_groups, test_groups = train_test_split(
+            remaining_groups,
+            test_size=0.50,
+            random_state=seed,
+        )
+
+        group_splits = {}
+
+        for group in train_groups:
+            group_splits[group] = "train"
+
+        for group in val_groups:
+            group_splits[group] = "val"
+
+        for group in test_groups:
+            group_splits[group] = "test"
+
+        for record in class_records:
+            split_records_list.append({
+                **record,
+                "split": group_splits[record["group"]],
+            })
+
+    return split_records_list
+
+def find_duplicates(root: Path, records):
+    seen = {}
+    duplicates = []
+
+    for record in records:
+        path = root / record["path"]
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+
+        if digest in seen:
+            duplicates.append((seen[digest], record))
+        else:
+            seen[digest] = record
+
+    return duplicates
