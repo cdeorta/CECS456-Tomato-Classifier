@@ -117,9 +117,9 @@ def find_duplicates(root: Path, records):
 
     return duplicates
 
-def get_transform(training=False):
+def get_transform(training=False, image_size=64):
     operations = [
-        transforms.Resize((64, 64)),
+        transforms.Resize((image_size, image_size)),
     ]
 
     if training:

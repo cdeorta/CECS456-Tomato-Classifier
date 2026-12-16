@@ -56,6 +56,7 @@ def main():
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--image-size", type=int, choices=[64, 128], default=64)
     args = parser.parse_args()
 
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
@@ -75,10 +76,10 @@ def main():
     records = split_records(collect_records(root, leaf_map))
 
     train_dataset = LeafDataset(
-        root, records, "train", get_transform(True)
+        root, records, "train", get_transform(True, image_size=args.image_size)
     )
     val_dataset = LeafDataset(
-        root, records, "val", get_transform(False)
+        root, records, "val", get_transform(False, image_size=args.image_size)
     )
 
     train_loader = DataLoader(
