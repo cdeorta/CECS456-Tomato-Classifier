@@ -1,6 +1,9 @@
 import hashlib
 from sklearn.model_selection import train_test_split
 from pathlib import Path
+from PIL import Image
+from torch.utils.data import Dataset
+from torchvision import transforms
 
 
 def image_key(path: Path):
@@ -113,3 +116,47 @@ def find_duplicates(root: Path, records):
             seen[digest] = record
 
     return duplicates
+
+def get_transform(training=False):
+    operations = [
+        transforms.Resize((64, 64)),
+    ]
+
+    if training:
+        operations.extend([
+            transforms.RandomHorizontalFlip(),
+            transforms.RandomRotation(15),
+        ])
+
+    operations.extend([
+        transforms.ToTensor(),
+        transforms.Normalize(
+            (0.5, 0.5, 0.5),
+            (0.5, 0.5, 0.5),
+        ),
+    ])
+
+    return transforms.Compose(operations)
+
+class LeafDataset(Dataset):
+    def __init__(self, root, records, split, transform=None):
+        self.root = root
+        self.records = [
+            record for record in records
+            if record["split"] == split
+        ]
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self, index):
+        record = self.records[index]
+
+        with Image.open(self.root / record["path"]) as image:
+            image = image.convert("RGB")
+
+        if self.transform is not None:
+            image = self.transform(image)
+
+        return image, record["label"]
