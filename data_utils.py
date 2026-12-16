@@ -19,3 +19,36 @@ def leaf_group(path: Path, class_name: str, leaf_map: dict):
         return next(iter(matches))
 
     return None
+
+CLASSES = [
+    "Tomato___healthy",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+]
+
+
+def collect_records(root: Path, leaf_map: dict):
+    records = []
+
+    for label, class_name in enumerate(CLASSES):
+        folder = root / "color" / class_name
+
+        for path in sorted(folder.iterdir()):
+            if not path.is_file():
+                continue
+
+            if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+                continue
+
+            group = leaf_group(path, class_name, leaf_map)
+
+            if group is None:
+                continue
+
+            records.append({
+                "path": str(path.relative_to(root)),
+                "label": label,
+                "group": group,
+            })
+
+    return records
