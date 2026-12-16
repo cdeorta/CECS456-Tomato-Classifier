@@ -1,0 +1,61 @@
+{
+  "model": "deep",
+  "test_images": 444,
+  "accuracy": 0.9594594594594594,
+  "macro_f1": 0.9585756844942545,
+  "class_names": [
+    "Tomato___healthy",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight"
+  ],
+  "confusion_matrix": [
+    [
+      152,
+      0,
+      0
+    ],
+    [
+      0,
+      150,
+      2
+    ],
+    [
+      0,
+      16,
+      124
+    ]
+  ],
+  "classification_report": {
+    "Tomato___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 152.0
+    },
+    "Tomato___Early_blight": {
+      "precision": 0.9036144578313253,
+      "recall": 0.9868421052631579,
+      "f1-score": 0.9433962264150944,
+      "support": 152.0
+    },
+    "Tomato___Late_blight": {
+      "precision": 0.9841269841269841,
+      "recall": 0.8857142857142857,
+      "f1-score": 0.9323308270676691,
+      "support": 140.0
+    },
+    "accuracy": 0.9594594594594594,
+    "macro avg": {
+      "precision": 0.9625804806527699,
+      "recall": 0.9575187969924812,
+      "f1-score": 0.9585756844942545,
+      "support": 444.0
+    },
+    "weighted avg": {
+      "precision": 0.9619981427210343,
+      "recall": 0.9594594594594594,
+      "f1-score": 0.9592850049652433,
+      "support": 444.0
+    }
+  }
+}
