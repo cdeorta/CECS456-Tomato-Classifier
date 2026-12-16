@@ -55,12 +55,13 @@ def main():
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
         parser.error("Epochs, batch size and learning rate must be positive.")
 
-    torch.manual_seed(42)
+    torch.manual_seed(args.seed)
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")
